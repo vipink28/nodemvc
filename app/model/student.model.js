@@ -1,10 +1,22 @@
-const students = [
-    { id: 0, name: "Sumit", course: "Python", fees: 20000 },
-    { id: 1, name: "Kavya", course: "JAVA", fees: 25000 },
-    { id: 2, name: "Vishal", course: "MERN", fees: 10000 },
-    { id: 3, name: "Surbhi", course: "PHP", fees: 22000 }
-]
+const mongoose = require("mongoose")
 
-module.exports = {
-    students
-}
+const studentSchema = new mongoose.Schema({
+    name: {
+        type: String,
+        required: true
+    },
+    course: {
+        type: String,
+        required: true
+    },
+    fees: {
+        type: Number,
+        required: true
+    },
+    isDeleted: {
+        type: Boolean,
+        default: false
+    }
+})
+
+module.exports = mongoose.model("Student", studentSchema);
